@@ -1,0 +1,15 @@
+{
+  "name": "learn-how-you-learn-auto",
+  "displayName": "Learn How You Learn: automatic loading",
+  "version": "0.1.0",
+  "description": "Optional add-on for Learn How You Learn. Loads your learning profile at the start of every Claude Code or Cowork session and notes clear teaching signals for later tune-ups. Local files only; messages are never stored. Install the learn-how-you-learn plugin first.",
+  "author": {
+    "name": "Learn How You Learn contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "profile",
+    "hooks"
+  ]
+}

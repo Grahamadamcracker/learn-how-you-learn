@@ -1,6 +1,6 @@
 # Evidence
 
-Why Learn How You Learn is built the way it is. Each design choice below is tied to research. The short, per-section version used by the skill itself is in [skills/learn-how-you-learn/references/evidence-notes.md](skills/learn-how-you-learn/references/evidence-notes.md).
+Why Learn How You Learn is built the way it is. Each design choice below is tied to research. The short, per-section version used by the skill itself is in [evidence-notes.md](plugins/learn-how-you-learn/skills/learn-how-you-learn/references/evidence-notes.md).
 
 > **Maintainer note:** these references were gathered during planning (December 2026). Check each citation's details (authors, year, venue, figures) against the source before the first public release.
 

@@ -15,8 +15,5 @@
     "profile",
     "custom-instructions",
     "personalization"
-  ],
-  "network": {
-    "hosts": []
-  }
+  ]
 }

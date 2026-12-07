@@ -30,38 +30,54 @@ You can skip any question, stop and pick up later, or redo any part.
 
 ## How to use it
 
-### In Claude (as a skill)
+### In Claude Code and Cowork (as a plugin)
 
-Install the `skills/learn-how-you-learn` folder as a skill (in Claude Code, Cowork, or Claude apps that support skills), then say something like *"Help me set up my learning profile."*
-
-**As a plugin (Claude Code and Cowork):** this also loads your profile automatically and keeps it up to date. In Claude Code, run:
+This repository holds two plugins. Install the first; the second is optional.
 
 ```text
-/plugin install learn-how-you-learn --marketplace Grahamadamcracker/learn-how-you-learn
+/plugin marketplace add Grahamadamcracker/learn-how-you-learn
+/plugin install learn-how-you-learn@learn-how-you-learn
 ```
 
-On older versions of Claude Code, add the marketplace first with `/plugin marketplace add Grahamadamcracker/learn-how-you-learn`, then `/plugin install learn-how-you-learn@learn-how-you-learn`.
+Then say something like *"Help me set up my learning profile."*
 
-The hooks are small shell scripts, so on Windows they need a Unix-style shell such as Git Bash.
+**Optional add-on: automatic loading.** `learn-how-you-learn-auto` loads your profile at the start of every session and notes what works for later tune-ups (see "Keeping it up to date").
+
+```text
+/plugin install learn-how-you-learn-auto@learn-how-you-learn
+```
+
+The add-on is two small shell scripts run by hooks, so on Windows it needs a Unix-style shell such as Git Bash. It is available from this repository only: Anthropic's plugin directory accepts hooks only from Verified organizations, so the directory listing is the first plugin alone.
+
+### In Claude apps (as a skill)
+
+Add the `plugins/learn-how-you-learn/skills/learn-how-you-learn` folder as a skill, then say *"Help me set up my learning profile."*
 
 ### In ChatGPT, Gemini or anything else
 
-Open [prompts/portable-interview.md](prompts/portable-interview.md), copy the prompt inside the box, paste it into a new chat and send. At the end it gives you a digest to paste into the app's settings, and a full profile to keep.
+Open [portable-interview.md](plugins/learn-how-you-learn/prompts/portable-interview.md), copy the prompt inside the box, paste it into a new chat and send. At the end it gives you a digest to paste into the app's settings, and a full profile to keep.
 
 ## What's in this repository
 
 ```
-.claude-plugin/plugin.json                  plugin manifest
-skills/learn-how-you-learn/SKILL.md         the skill: interview, confirm, write, render, redo
-skills/learn-how-you-learn/references/
-  quick-start-questions.md                  the full interview script
-  profile-schema.md                         what profile.md contains
-  evidence-notes.md                         the research behind each section, short form
-  deeper-modules.md                         optional later modules (outlines)
-  render-rules.md                           how to make each output, limits, what to cut
-  templates/                                digest, full, AGENTS.md/Cursor snippet, paste steps
-  examples/                                 a filled profile and its three renders
-prompts/portable-interview.md               one copy-paste prompt for any assistant
+.claude-plugin/marketplace.json             lists the two plugins below
+plugins/learn-how-you-learn/                the main plugin (skill only)
+  skills/learn-how-you-learn/SKILL.md       the skill: interview, confirm, write, render, redo, tune-up
+  skills/learn-how-you-learn/references/
+    quick-start-questions.md                the full interview script
+    profile-schema.md                       what profile.md contains
+    tune-up.md                              how tune-ups work and what they may propose
+    evidence-notes.md                       the research behind each section, short form
+    deeper-modules.md                       optional later modules (outlines)
+    render-rules.md                         how to make each output, limits, what to cut
+    templates/                              digest, full, AGENTS.md/Cursor snippet, paste steps
+    examples/                               a filled profile and its three renders
+  prompts/portable-interview.md             one copy-paste interview prompt for any assistant
+  prompts/tune-up.md                        one copy-paste tune-up prompt for any assistant
+  evals/                                    two tests of the skill alone
+plugins/learn-how-you-learn-auto/           optional add-on (hooks)
+  hooks/                                    session-start loading and signal noting
+  evals/                                    six tests of behaviour with a profile loaded
 EVIDENCE.md                                 research and prior art, with references
 LICENSE                                     MIT
 ```
@@ -72,14 +88,14 @@ The example renders were counted on 2026-12-06: digest 1,405 characters (limit 1
 
 Your profile improves through **tune-ups**: a two-minute review that proposes at most three small changes, each shown as *now / proposed / because*, for you to approve, edit or skip. Nothing changes without your yes.
 
-- **In Claude Code and Cowork, with the plugin installed:**
+- **In Claude Code and Cowork, with the automatic-loading add-on installed:**
   - Your profile loads by itself at the start of every session.
   - The assistant jots a one-line note when something about its teaching clearly worked or didn't (for example, you got a recall question right, or asked for a shorter explanation).
-  - When your message contains a clear signal such as "explain that another way", the plugin notes the *kind* of signal and the date. **Your message is never stored.**
+  - When your message contains a clear signal such as "explain that another way", the add-on notes the *kind* of signal and the date. **Your message is never stored.**
   - Notes live in `observations.md` in your profile folder, in plain text you can read or delete. Nothing leaves your computer.
   - After three or more notes from two or more sessions, the assistant offers a tune-up.
   - To switch all of this off, create an empty file named `hooks-off` in `~/.claude/learning-profile/`.
-- **In chat apps (Claude, ChatGPT, Gemini):** nothing is watched. Your digest asks the assistant to offer a tune-up every few weeks, or you can paste [the tune-up prompt](prompts/tune-up.md) whenever you like, then paste the new digest over the old one.
+- **In chat apps (Claude, ChatGPT, Gemini):** nothing is watched. Your digest asks the assistant to offer a tune-up every few weeks, or you can paste [the tune-up prompt](plugins/learn-how-you-learn/prompts/tune-up.md) whenever you like, then paste the new digest over the old one.
 
 Tune-ups follow rules meant to keep the profile honest: results (did you remember it?) outrank feelings, a challenge setting is never lowered just because something felt hard, and the "correct me plainly" line can't be proposed away.
 
@@ -87,12 +103,12 @@ Tune-ups follow rules meant to keep the profile honest: results (did you remembe
 
 - **Phase 1 (done):** interview skill, profile schema, renders, portable prompt.
 - **Phase 2 (done, lightly tested):** automatic loading, noticing what works, and tune-ups. See "Keeping it up to date" above.
-- **Phase 3 (first pass done):** eight tests in `evals/`, each run with and without the plugin (`claude plugin eval .`). On the first runs the plugin changed behaviour in the intended direction in every case that should differ; one check (no filler in the opening line) fails intermittently. Run counts are small so far.
-- **Phase 4 (packaged, not yet released):** icon, marketplace file and install steps are in place. Still to do: publish the repository and submit to Anthropic's plugin directory.
+- **Phase 3 (first pass done):** eight tests, each run with and without the plugin: six in `plugins/learn-how-you-learn-auto/evals/` (profile loaded by the hook) and two in `plugins/learn-how-you-learn/evals/` (the skill alone). Run `claude plugin eval .` from either plugin folder. On the first runs the plugin changed behaviour in the intended direction in every case that should differ; one check (no filler in the opening line) fails intermittently. Run counts are small so far.
+- **Phase 4 (released on GitHub):** two plugins in one marketplace. The main plugin is being submitted to Anthropic's plugin directory; the hooks add-on stays GitHub-only.
 
 ## Contributing
 
-Two rules matter most: keep every question original (never copy items from published questionnaires), and keep the language plain enough for someone who has never edited a settings file. If you change a question or the digest shape, update [prompts/portable-interview.md](prompts/portable-interview.md) to match.
+Two rules matter most: keep every question original (never copy items from published questionnaires), and keep the language plain enough for someone who has never edited a settings file. If you change a question or the digest shape, update [portable-interview.md](plugins/learn-how-you-learn/prompts/portable-interview.md) to match.
 
 ## Licence
 

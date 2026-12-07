@@ -34,9 +34,9 @@ Show the person only the apps they use. Keep the wording as plain as below. App 
 
 ## Claude Code
 
-**With the plugin installed:** nothing to do. Your profile loads by itself at the start of every session (Cowork too).
+**With the automatic-loading add-on installed** (`learn-how-you-learn-auto`, from the project's GitHub page): nothing to do. Your profile loads by itself at the start of every session (Cowork too).
 
-**Without the plugin,** do this once:
+**Without the add-on,** do this once:
 
 1. Make sure **full.md** is saved at `~/.claude/learning-profile/full.md` (the skill does this for you).
 2. Open (or create) the file `~/.claude/CLAUDE.md` and add this line on its own:

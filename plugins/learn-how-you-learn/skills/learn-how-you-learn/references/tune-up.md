@@ -10,7 +10,7 @@ All beside `profile.md` (normally `~/.claude/learning-profile/`):
 
 | File | What it is | Who writes it |
 |---|---|---|
-| `observations.md` | Append-only list of things noticed, one line each | The assistant during sessions; the plugin's prompt hook |
+| `observations.md` | Append-only list of things noticed, one line each | The assistant during sessions; the add-on's prompt hook |
 | `proposals.md` | The record of each tune-up: what was proposed and what the person decided | The tune-up |
 
 ### Observation line format
@@ -38,7 +38,7 @@ When the profile is loaded and the person is learning (not just getting a task d
 - They showed their level has moved (needed less help than the profile suggests, or more).
 - They said something clearly worked or clearly didn't.
 
-Lines whose sentence starts with `Auto:` were written by the plugin's prompt hook from a phrase in the person's message. They are weak signals: the hook can't tell a remark about teaching from a remark about the task. Count several `Auto:` lines from one session as one, and confirm with the person before relying on them.
+Lines whose sentence starts with `Auto:` were written by the add-on's prompt hook from a phrase in the person's message. They are weak signals: the hook can't tell a remark about teaching from a remark about the task. Count several `Auto:` lines from one session as one, and confirm with the person before relying on them.
 
 Don't interrupt the conversation to do this, and don't mention it unless asked. If you can't write the file, skip it.
 
@@ -65,7 +65,7 @@ In apps with no files, the digest asks the assistant to offer a tune-up now and 
 
 5. **Apply** approved or edited changes to `profile.md`: update the line, add a changelog row (date, change, why), add an evidence-log row summarising the observations, set `updated:`.
 6. **Record** the tune-up in `proposals.md` (date; each proposal; approved, edited or skipped), and mark the reviewed observation lines `- [x]`. Lines that were held for more evidence stay `- [ ]`.
-7. **Re-render** the outputs (see [render-rules.md](render-rules.md)) and remind the person to paste the new version over the old one where they use it. With the plugin's automatic loading, Claude Code and Cowork pick it up at the next session.
+7. **Re-render** the outputs (see [render-rules.md](render-rules.md)) and remind the person to paste the new version over the old one where they use it. With the add-on's automatic loading, Claude Code and Cowork pick it up at the next session.
 8. If nothing meets the rules, say so in one line ("Nothing solid enough to change yet") and stop. That is a good outcome.
 
 ## Rules for proposals

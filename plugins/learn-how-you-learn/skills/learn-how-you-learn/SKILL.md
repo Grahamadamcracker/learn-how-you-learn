@@ -95,13 +95,13 @@ A tune-up reviews what has been noticed since the profile last changed and propo
 
 **Noting observations during a session.** When a profile is loaded and the person is learning, add a line to `observations.md` when something on the "What to note" list in the tune-up reference happens. At most three lines a session, no quotes, no personal details, and never interrupt the conversation to do it.
 
-## Automatic loading (Claude Code and Cowork, with the plugin installed)
+## Automatic loading (Claude Code and Cowork, with the add-on installed)
 
-The plugin's hooks do two things; no setup is needed beyond having a profile:
+Automatic loading comes from a separate, optional add-on plugin, `learn-how-you-learn-auto`, installed from this project's GitHub marketplace (see the project README). Without it, the person loads their profile with the one-line `CLAUDE.md` step in the paste steps, and observations are noted only by the assistant. With it, its hooks do two things; no setup is needed beyond having a profile:
 
 - **At the start of each session** the profile's `full.md` is loaded for the assistant, along with the short "what to note" rules, and a nudge to offer a tune-up when the queue is ready.
 - **When the person's message contains a clear teaching signal** (for example asking for it another way, or saying it was too long), one line is added to `observations.md` recording the *kind* of signal and the date. The message itself is never stored.
 
-If someone previously added the `@~/.claude/learning-profile/full.md` line to their `CLAUDE.md`, tell them they can remove it once the plugin is installed, or the profile loads twice. To switch the hooks off without uninstalling, they can create an empty file named `hooks-off` in the profile folder.
+If someone previously added the `@~/.claude/learning-profile/full.md` line to their `CLAUDE.md`, tell them they can remove it once the add-on is installed, or the profile loads twice. To switch the hooks off without uninstalling, they can create an empty file named `hooks-off` in the profile folder.
 
-In chat apps without the plugin there is no automatic loading: the person pastes the digest, and uses [the portable tune-up prompt](../../prompts/tune-up.md) now and then.
+In chat apps there is no automatic loading: the person pastes the digest, and uses [the portable tune-up prompt](../../prompts/tune-up.md) now and then.

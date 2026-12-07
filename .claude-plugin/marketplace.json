@@ -9,8 +9,13 @@
   "plugins": [
     {
       "name": "learn-how-you-learn",
-      "source": "./",
+      "source": "./plugins/learn-how-you-learn",
       "description": "A short interview about how you learn that writes a learning profile you own and turns it into instructions for Claude, ChatGPT, Gemini, Cursor and other AI assistants. Evidence-based: no learning-style labels."
+    },
+    {
+      "name": "learn-how-you-learn-auto",
+      "source": "./plugins/learn-how-you-learn-auto",
+      "description": "Optional add-on: loads your learning profile automatically in Claude Code and Cowork and notes teaching signals for tune-ups. Local files only."
     }
   ]
 }

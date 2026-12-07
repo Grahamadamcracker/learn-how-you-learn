@@ -106,6 +106,10 @@ Tune-ups follow rules meant to keep the profile honest: results (did you remembe
 - **Phase 3 (first pass done):** eight tests, each run with and without the plugin: six in `plugins/learn-how-you-learn-auto/evals/` (profile loaded by the hook) and two in `plugins/learn-how-you-learn/evals/` (the skill alone). Run `claude plugin eval .` from either plugin folder. On the first runs the plugin changed behaviour in the intended direction in every case that should differ; one check (no filler in the opening line) fails intermittently. Run counts are small so far.
 - **Phase 4 (released on GitHub):** two plugins in one marketplace. The main plugin is being submitted to Anthropic's plugin directory; the hooks add-on stays GitHub-only.
 
+## Privacy
+
+Nothing is sent to this project's authors, and everything it stores is plain text on your own computer. See [PRIVACY.md](PRIVACY.md).
+
 ## Contributing
 
 Two rules matter most: keep every question original (never copy items from published questionnaires), and keep the language plain enough for someone who has never edited a settings file. If you change a question or the digest shape, update [portable-interview.md](plugins/learn-how-you-learn/prompts/portable-interview.md) to match.

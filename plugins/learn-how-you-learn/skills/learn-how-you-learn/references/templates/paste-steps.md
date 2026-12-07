@@ -39,10 +39,10 @@ Show the person only the apps they use. Keep the wording as plain as below. App 
 **Without the add-on,** do this once:
 
 1. Make sure **full.md** is saved at `~/.claude/learning-profile/full.md` (the skill does this for you).
-2. Open (or create) the file `~/.claude/CLAUDE.md` and add this line on its own:
+2. Open (or create) the file `~/.claude/CLAUDE.md` and add one new line: an `@` sign followed straight away, with no space, by this path:
 
    ```text
-   @~/.claude/learning-profile/full.md
+   ~/.claude/learning-profile/full.md
    ```
 3. Start a new Claude Code session. It now reads your profile every time.
 

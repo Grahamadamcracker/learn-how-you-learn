@@ -102,6 +102,6 @@ Automatic loading comes from a separate, optional add-on plugin, `learn-how-you-
 - **At the start of each session** the profile's `full.md` is loaded for the assistant, along with the short "what to note" rules, and a nudge to offer a tune-up when the queue is ready.
 - **When the person's message contains a clear teaching signal** (for example asking for it another way, or saying it was too long), one line is added to `observations.md` recording the *kind* of signal and the date. The message itself is never stored.
 
-If someone previously added the `@~/.claude/learning-profile/full.md` line to their `CLAUDE.md`, tell them they can remove it once the add-on is installed, or the profile loads twice. To switch the hooks off without uninstalling, they can create an empty file named `hooks-off` in the profile folder.
+If someone previously added the line that imports `~/.claude/learning-profile/full.md` to their `CLAUDE.md` (see the paste steps), tell them they can remove it once the add-on is installed, or the profile loads twice. To switch the hooks off without uninstalling, they can create an empty file named `hooks-off` in the profile folder.
 
 In chat apps there is no automatic loading: the person pastes the digest, and uses [the portable tune-up prompt](../../prompts/tune-up.md) now and then.

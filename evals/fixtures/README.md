@@ -1,0 +1,1 @@
+Fixture profiles for the eval cases. A case picks one with `env: { EVAL_LHYL_FIXTURE: <folder> }`; the hooks then read it instead of the real profile folder. `none` deliberately does not exist (no profile).

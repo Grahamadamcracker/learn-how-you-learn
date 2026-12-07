@@ -1,0 +1,19 @@
+{
+  "description": "Loads the learning profile at session start and notes clear teaching signals for later tune-ups. Nothing leaves this computer; messages are never stored.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/note-signal.sh\"", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

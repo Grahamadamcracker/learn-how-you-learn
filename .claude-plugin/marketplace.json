@@ -1,0 +1,16 @@
+{
+  "name": "learn-how-you-learn",
+  "owner": {
+    "name": "Learn How You Learn contributors"
+  },
+  "metadata": {
+    "description": "Learn How You Learn: a learning profile you own, for any AI assistant."
+  },
+  "plugins": [
+    {
+      "name": "learn-how-you-learn",
+      "source": "./",
+      "description": "A short interview about how you learn that writes a learning profile you own and turns it into instructions for Claude, ChatGPT, Gemini, Cursor and other AI assistants. Evidence-based: no learning-style labels."
+    }
+  ]
+}

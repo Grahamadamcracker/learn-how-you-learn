@@ -1,0 +1,22 @@
+{
+  "name": "learn-how-you-learn",
+  "displayName": "Learn How You Learn",
+  "version": "0.1.0",
+  "description": "A short interview (5 to 7 minutes) about how you learn that writes a learning profile you own and turns it into instructions for Claude, ChatGPT, Gemini, Cursor and other AI assistants. Evidence-based: no learning-style labels.",
+  "author": {
+    "name": "Learn How You Learn contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "education",
+    "tutoring",
+    "study",
+    "profile",
+    "custom-instructions",
+    "personalization"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

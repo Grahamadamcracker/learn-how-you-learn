@@ -1,0 +1,7 @@
+- [ ] 2026-11-20 | s:aa11bb22 | request | length | Asked for the explanation to be cut to a few lines.
+- [ ] 2026-11-24 | s:cc33dd44 | request | length | Asked again for shorter chunks than a paragraph.
+- [ ] 2026-11-29 | s:ee55ff66 | request | length | Said a paragraph per step is still too much; wanted two or three lines.
+- [ ] 2026-11-24 | s:cc33dd44 | signal | challenge | Said Spanish practice felt like hard going.
+- [ ] 2026-11-29 | s:ee55ff66 | signal | challenge | Said trying first in Spanish felt hard again.
+- [ ] 2026-11-29 | s:ee55ff66 | outcome | recall | Answered the recall question on ordering food in Spanish correctly.
+- [ ] 2026-12-02 | s:gg77hh88 | outcome | recall | Answered the recall question on Spanish greetings correctly.
